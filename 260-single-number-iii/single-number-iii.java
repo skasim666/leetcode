@@ -1,24 +1,29 @@
 class Solution {
     public int[] singleNumber(int[] nums) {
 
-        HashMap<Integer, Integer> map = new HashMap<>();
+        int xor = 0;
 
-        // Count frequency of each number
+        // XOR all elements
         for (int i = 0; i < nums.length; i++) {
-            map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
+            xor = xor ^ nums[i];
         }
 
-        int[] ans = new int[2];
-        int index = 0;
+        // Find rightmost set bit
+        int bit = xor & -xor;
 
-        // Find numbers appearing only once
-        for (int key : map.keySet()) {
-            if (map.get(key) == 1) {
-                ans[index] = key;
-                index++;
+        int num1 = 0;
+        int num2 = 0;
+
+        // Divide into two groups
+        for (int i = 0; i < nums.length; i++) {
+
+            if ((nums[i] & bit) == 0) {
+                num1 = num1 ^ nums[i];
+            } else {
+                num2 = num2 ^ nums[i];
             }
         }
 
-        return ans;
+        return new int[]{num1, num2};
     }
 }
