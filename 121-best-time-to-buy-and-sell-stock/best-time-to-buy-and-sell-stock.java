@@ -10,9 +10,9 @@ class Solution {
 
             minprice = Math.min(minprice, nums[i]); // Hint: Update minimum buying price
 
-            int cost = nums[i] - minprice; // Hint: Profit if sold today
+            int profit = nums[i] - minprice; // Hint: Profit if sold today
 
-            maxprofit = Math.max(maxprofit, cost); // Hint: Update maximum profit
+            maxprofit = Math.max(maxprofit, profit); // Hint: Update maximum profit
 
         }
 
