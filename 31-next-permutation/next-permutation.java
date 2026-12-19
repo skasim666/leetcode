@@ -13,7 +13,7 @@ class Solution {
         }
 
         // Step 2: Swap with greater element
-        if (idx != -1) {
+        if (idx != -1) {// if 5 4 3 in that case breaking pont is -1 so in that case we directly swap the array no need for this step
             for (int i = n - 1; i > idx; i--) {
                 if (nums[i] > nums[idx]) {  // Find greater element
                     int temp = nums[idx];
