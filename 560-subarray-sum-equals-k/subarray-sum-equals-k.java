@@ -1,23 +1,28 @@
+
+
 class Solution {
     public int subarraySum(int[] nums, int k) {
 
-        int n = nums.length;
-        int count = 0;
+        HashMap<Integer, Integer> map = new HashMap<>(); 
+        int n = nums.length;   
+        int sum = 0;               
+        int count = 0;           
 
-        for (int i = 0; i < n; i++) {
+        map.put(0, 1);              
 
-            int sum = 0;
+        for (int i = 0; i < n; i++) { 
 
-            for (int j = i; j < n; j++) {
+            sum += nums[i];     
 
-                sum += nums[j];
+            int remainder = sum - k; // Find required previous prefix sum
 
-                if (sum == k) {
-                    count++;
-                }
+            if (map.containsKey(remainder)) { // Check if required sum exists
+
+                count += map.get(remainder);  // Add its frequency to count
             }
+
+            map.put(sum, map.getOrDefault(sum, 0) + 1); // Update prefix sum frequency
         }
 
-        return count;
-    }
-}
+        return count;                
+}}
