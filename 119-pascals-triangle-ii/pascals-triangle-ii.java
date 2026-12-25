@@ -4,7 +4,7 @@ class Solution {
 
     public List<Integer> getRow(int rowIndex) {
 
-        List<Integer> ans = new ArrayList<>(); // Store the row
+        List<Integer> ans = new ArrayList<>(); 
 
         long value = 1; // First element is always 1
 
@@ -15,9 +15,9 @@ class Solution {
             value = value * (rowIndex - col + 1) / col;
             // Calculate next element using previous element
 
-            ans.add((int) value); // Add calculated element
+            ans.add((int) value); 
         }
 
-        return ans; // Return the required row
+        return ans; 
     }
 }
