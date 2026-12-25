@@ -1,30 +1,26 @@
-import java.util.*;
 
 class Solution {
 
     public List<List<Integer>> generate(int n) {
 
-        List<List<Integer>> ans = new ArrayList<>(); // Store complete triangle
+        List<List<Integer>> ans = new ArrayList<>();
 
         for (int row = 0; row < n; row++) {
 
-            long value = 1; // First element of every row is 1
+            long value = 1;
 
-            List<Integer> tempList = new ArrayList<>(); // Store current row
+            List<Integer> tempList = new ArrayList<>();
 
-            tempList.add(1); // Add first element
+            for (int col = 0; col <= row; col++) {
 
-            for (int col = 1; col <= row; col++) {
+                tempList.add((int) value);
 
-                value = value * (row - col + 1) / col;
-                // Calculate next element using previous element
-
-                tempList.add((int) value); // Add calculated element
+                value = value * (row - col) / (col + 1);
             }
 
-            ans.add(tempList); // Add current row to complete triangle
+            ans.add(tempList);
         }
 
-        return ans; // Return complete triangle
+        return ans;
     }
 }
