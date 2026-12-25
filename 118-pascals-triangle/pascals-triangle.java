@@ -2,35 +2,27 @@ import java.util.*;
 
 class Solution {
 
-    // Helper function to calculate nCr
-    public int nCr(int n, int r) {
-
-        long res = 1; // Store combination result
-
-        for (int i = 0; i < r; i++) {
-
-            res = res * (n - i); // Multiply numerator
-
-            res = res / (i + 1); // Divide denominator
-        }
-
-        return (int) res; // Return combination result
-    }
-
     public List<List<Integer>> generate(int n) {
 
         List<List<Integer>> ans = new ArrayList<>(); // Store complete triangle
 
         for (int row = 0; row < n; row++) {
 
+            long value = 1; // First element of every row is 1
+
             List<Integer> tempList = new ArrayList<>(); // Store current row
 
-            for (int col = 0; col <= row; col++) {
+            tempList.add(1); // Add first element
 
-                tempList.add(nCr(row, col)); // Calculate each element
+            for (int col = 1; col <= row; col++) {
+
+                value = value * (row - col + 1) / col;
+                // Calculate next element using previous element
+
+                tempList.add((int) value); // Add calculated element
             }
 
-            ans.add(tempList); // Add current row to triangle
+            ans.add(tempList); // Add current row to complete triangle
         }
 
         return ans; // Return complete triangle
